@@ -1,7 +1,12 @@
 /**
  * The repository's star count, for the header.
  *
- * Unauthenticated and cached for an hour: the number is decoration, and a rate
+ * Fetched once at build time and kept until the next deploy. Every page draws
+ * the header, so a revalidate window here became the revalidate window of every
+ * page: with `revalidate: 3600` all ~230 pages were regenerated (and written to
+ * the ISR cache) every hour. The count is decoration and can lag a deploy.
+ *
+ * Unauthenticated: the number is decoration, and a rate
  * limit or an outage must never be able to fail a page render. A failed fetch
  * returns null and the header simply draws the icon on its own, rather than
  * claiming the project has zero stars.
@@ -24,7 +29,7 @@ export async function repoStars(): Promise<number | null> {
       // No identifying headers: this is a build-time request from whatever
       // machine happens to be rendering, and it does not need to say whose.
       headers: { accept: "application/vnd.github+json" },
-      next: { revalidate: 3600 },
+      cache: "force-cache",
     })
     if (!response.ok) return null
     const data = (await response.json()) as { stargazers_count?: number }

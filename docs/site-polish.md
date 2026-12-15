@@ -126,7 +126,8 @@ somewhere.
 
 The search button sits where pdfcn's does — left of the icon cluster, with the
 `⌘K` hint inside it — and collapses to an icon under `md`. The GitHub link now
-carries the star count, fetched on the server and revalidated hourly; the count
+carries the star count, fetched once at build time and refreshed on each deploy
+(an hourly revalidate made every page regenerate hourly); the count
 is omitted entirely if the request fails, rather than rendering a zero.
 
 ## Verification
